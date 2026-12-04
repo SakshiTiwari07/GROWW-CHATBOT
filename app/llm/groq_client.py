@@ -10,7 +10,7 @@ class GroqClient:
         from groq import Groq
 
         self.model = model
-        self._client = Groq(api_key=api_key)
+        self._client = Groq(api_key=api_key, timeout=8.0)
 
     def complete(self, system_prompt: str, user_prompt: str) -> str:
         try:

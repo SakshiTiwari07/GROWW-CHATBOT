@@ -108,7 +108,7 @@ class AskTests(unittest.TestCase):
         self.assertTrue(response.refused)
         self.assertEqual(response.citation_url, FACTSHEET)
 
-    def test_factual_answer_uses_groq_text_and_hugging_face_model_name(self) -> None:
+    def test_factual_answer_uses_the_retrieved_figure(self) -> None:
         seen: dict[str, str] = {}
 
         def embed(texts, model_name):
@@ -120,11 +120,7 @@ class AskTests(unittest.TestCase):
             return Retrieval(question, (hit(),), False)
 
         def complete(system, user):
-            seen["system"] = system
-            return (
-                "The expense ratio of HDFC Large Cap Fund Direct Growth is 0.99%. "
-                f"Source: {PAGE}\nLast updated from sources: 2026-11-20"
-            )
+            raise AssertionError("Groq was called after the figure was already retrieved")
 
         with tempfile.TemporaryDirectory() as tmp:
             response = ask(
@@ -139,7 +135,6 @@ class AskTests(unittest.TestCase):
         self.assertEqual(response.citation_url, PAGE)
         self.assertIn("0.99%", response.answer)
         self.assertEqual(seen["model"], DEFAULT_MODEL)
-        self.assertIn("supplied excerpts", seen["system"])
 
 
 class DocumentRetrievalTests(unittest.TestCase):

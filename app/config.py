@@ -167,10 +167,13 @@ def _runtime_settings(settings: Settings) -> Settings:
     runtime = Path("/tmp/hdfc-mf")
     chroma_copy = runtime / "chroma"
     source = settings.chroma_path
-    if source.is_dir() and not (chroma_copy / "chroma.sqlite3").is_file():
-        if chroma_copy.exists():
-            shutil.rmtree(chroma_copy)
-        shutil.copytree(source, chroma_copy)
+    try:
+        if source.is_dir() and not (chroma_copy / "chroma.sqlite3").is_file():
+            if chroma_copy.exists():
+                shutil.rmtree(chroma_copy)
+            shutil.copytree(source, chroma_copy)
+    except OSError:
+        chroma_copy = settings.chroma_path
     os.environ["HF_HOME"] = "/tmp/huggingface"
     os.environ["FASTEMBED_CACHE_PATH"] = "/tmp/fastembed"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"

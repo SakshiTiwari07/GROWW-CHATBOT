@@ -36,6 +36,11 @@ def compose(
     updated: str,
 ) -> tuple[str, str, bool]:
     """Return answer text, citation URL, and whether the response is a refusal."""
+    if intent == "factual" and hits:
+        fact = _fact_line(hits[0])
+        if not fact.startswith("The loaded page covers"):
+            text = f"{fact} Source: {hits[0].url}\nLast updated from sources: {updated}"
+            return text, hits[0].url, False
     allowed, citation, user_prompt = _prompt(question, intent, hits, settings, updated)
     try:
         draft = complete(FACTUAL_SYSTEM if intent == "factual" else REFUSAL_SYSTEM, user_prompt)
