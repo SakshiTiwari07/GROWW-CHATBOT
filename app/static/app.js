@@ -17,6 +17,7 @@ form.addEventListener("submit", (event) => {
   if (!question) {
     return;
   }
+  questionInput.value = "";
   ask(question);
 });
 
@@ -46,6 +47,15 @@ function startExchange(question) {
   const empty = transcript.querySelector(".empty");
   if (empty) {
     empty.remove();
+  }
+  const existing = [...transcript.querySelectorAll(".exchange")].find((item) => {
+    return item.querySelector(".question")?.textContent === question;
+  });
+  if (existing) {
+    existing.querySelector(".answer").textContent = "Looking up the loaded pages…";
+    existing.querySelectorAll(".citation, .updated").forEach((node) => node.remove());
+    existing.scrollIntoView({ block: "nearest" });
+    return existing;
   }
   const exchange = document.createElement("article");
   exchange.className = "exchange";
