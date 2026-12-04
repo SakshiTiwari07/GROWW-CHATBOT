@@ -6,6 +6,7 @@ dependencies = [
   "fastapi",
   "uvicorn",
   "httpx",
+  "beautifulsoup4",
   "pyyaml",
   "python-dotenv",
   "groq",

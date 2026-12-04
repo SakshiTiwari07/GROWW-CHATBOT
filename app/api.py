@@ -35,13 +35,13 @@ def home() -> FileResponse:
 
 @app.post("/ask", response_model=AskBody)
 def ask_route(body: AskRequest) -> AskBody:
-    from app.ask.service import ask
-    from app.config import load_settings
-
     question = body.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="Question is empty.")
     try:
+        from app.ask.service import ask
+        from app.config import load_settings
+
         response = ask(question, load_settings())
     except Exception as exc:
         raise HTTPException(status_code=500, detail="The question could not be answered.") from exc
