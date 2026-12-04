@@ -7,7 +7,7 @@ const exampleButtons = [...document.querySelectorAll("[data-question]")];
 exampleButtons.forEach((button) => {
   button.addEventListener("click", () => {
     questionInput.value = button.dataset.question;
-    form.requestSubmit();
+    questionInput.focus();
   });
 });
 
