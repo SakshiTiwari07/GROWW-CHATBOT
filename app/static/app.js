@@ -49,7 +49,7 @@ function startExchange(question) {
     empty.remove();
   }
   const existing = [...transcript.querySelectorAll(".exchange")].find((item) => {
-    return item.querySelector(".question")?.textContent === question;
+    return item.dataset.question === question;
   });
   if (existing) {
     existing.querySelector(".answer").textContent = "Looking up the loaded pages…";
@@ -59,13 +59,11 @@ function startExchange(question) {
   }
   const exchange = document.createElement("article");
   exchange.className = "exchange";
-  const asked = document.createElement("p");
-  asked.className = "question";
-  asked.textContent = question;
+  exchange.dataset.question = question;
   const status = document.createElement("p");
   status.className = "answer";
   status.textContent = "Looking up the loaded pages…";
-  exchange.append(asked, status);
+  exchange.append(status);
   transcript.append(exchange);
   exchange.scrollIntoView({ block: "nearest" });
   return exchange;
